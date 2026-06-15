@@ -1,0 +1,32 @@
+{
+    "name": "nestproject",
+    "version": "1.0.0",
+    "description": "Microservices with NestJS, RabbitMQ and Telegram",
+    "private": true,
+    "workspaces": [
+      "services/*",
+      "shared"
+    ],
+    "scripts": {
+      "install:all": "npm install && npm install --workspaces",
+      "build:all": "npm run build --workspaces",
+      "start:producer": "npm run start:dev -w services/producer",
+      "start:consumer": "npm run start:dev -w services/consumer",
+      "start:telegram": "npm run start:dev -w services/telegram-notifier",
+      "start:all": "concurrently \"npm run start:producer\" \"npm run start:consumer\" \"npm run start:telegram\"",
+      "start:prod:all": "concurrently \"npm run start:prod -w services/producer\" \"npm run start:prod -w services/consumer\" \"npm run start:prod -w services/telegram-notifier\"",
+      "test": "npm run test --workspaces",
+      "test:e2e": "npm run test:e2e --workspaces",
+      "lint": "npm run lint --workspaces",
+      "docker:up": "docker-compose up -d",
+      "docker:down": "docker-compose down",
+      "docker:build": "docker-compose build",
+      "dev": "npm run docker:up rabbitmq && npm run start:all",
+      "dev:docker": "docker-compose up -d",
+      "setup": "npm run install:all && npm run build:all",
+      "clean": "rm -rf node_modules services/*/node_modules services/*/dist shared/node_modules"
+    },
+    "devDependencies": {
+      "concurrently": "^8.2.0"
+    }
+  }
